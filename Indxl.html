@@ -1,1 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eye - Crimson</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="frame">
 
+  <!-- Code editor -->
+  <div class="editor">
+    <div class="tabs">
+      <div class="tab">eye_space — crimson_eye.py</div>
+      <div class="tab on">crimson_eye.py ×</div>
+    </div>
+    <div class="code"><span class="ln">128</span><span class="k">class</span> <span class="f">Eye</span>:
+<span class="ln">129</span>    <span class="s">"""Procedural eye: iris, pupil, lids and ink-ramp shading."""</span>
+<span class="ln">130</span>    <span class="k">def</span> <span class="f">__init__</span>(<span class="v">self</span>, <span class="v">seed</span>: <span class="n">int</span> = <span class="n">7</span>):
+<span class="ln">131</span>        <span class="v">self</span>.rng = np.random.default_rng(<span class="v">seed</span>)
+<span class="ln">132</span>        <span class="v">self</span>.pupil_scale = <span class="n">0.5</span>
+<span class="ln">133</span>        <span class="v">self</span>.lid_open = <span class="n">1.0</span>
+<span class="ln">134</span>
+<span class="ln">135</span>    <span class="k">def</span> <span class="f">update</span>(<span class="v">self</span>, <span class="v">t</span>: <span class="n">float</span>, <span class="v">target_yaw</span>: <span class="n">float</span>):
+<span class="ln">136</span>        <span class="v">self</span>.yaw += (<span class="v">target_yaw</span> - <span class="v">self</span>.yaw) * <span class="n">0.12</span>
+<span class="ln">137</span>        <span class="v">base_open</span> = <span class="n">0.5</span> + <span class="n">0.5</span> * np.sin(<span class="v">t</span> * <span class="n">0.9</span>)
+<span class="ln">138</span>        <span class="k">return</span> np.clip(<span class="v">base_open</span>, <span class="n">0.02</span>, <span class="n">0.88</span>)
+<span class="ln">139</span>
+<span class="ln">140</span>    <span class="k">def</span> <span class="f">render_frame</span>(<span class="v">self</span>, <span class="v">t</span>, <span class="v">yaw</span>, <span class="v">pitch</span>, <span class="v">pupil_scale</span>, <span class="v">lid_open</span>, <span class="v">glitch</span>=<span class="n">0.0</span>):
+<span class="ln">141</span>        <span class="s">"""Renders the 3D spherical eye as ASCII glyphs (168x74)."""</span>
+<span class="ln">142</span>        <span class="c"># iris stripes follow the gaze; lids clip the sphere</span>
+<span class="ln">143</span>        <span class="v">ang</span> = np.arctan2(<span class="v">dy</span>, <span class="v">dx</span>)
+<span class="ln">144</span>        <span class="v">stripes</span> = <span class="n">0.5</span> + <span class="n">0.5</span> * np.sin(<span class="v">ang</span> * <span class="n">30</span> + <span class="n">2.5</span> * np.sin(<span class="v">rad</span> * <span class="n">9</span>))
+<span class="ln">145</span>        <span class="k">return</span> <span class="v">ramp</span>[np.clip(<span class="v">idx</span>, <span class="n">0</span>, <span class="n">9</span>)], <span class="v">rgb</span>
+<span class="ln">146</span>
+<span class="ln">147</span>    <span class="c"># ---- driver ----</span>
+<span class="ln">148</span>    <span class="v">eye</span> = <span class="f">Eye</span>(seed=<span class="n">7</span>)
+<span class="ln">149</span>    <span class="k">for</span> <span class="v">t</span> <span class="k">in</span> <span class="f">frames</span>(<span class="n">60.0</span>):
+<span class="ln">150</span>        <span class="v">eye</span>.render_frame(<span class="v">t</span>, <span class="n">0.0</span>, <span class="n">0.0</span>, <span class="n">0.5</span>, <span class="n">1.0</span>)</div>
+  </div>
+
+  <!-- Eye window -->
+  <div class="win">
+    <div class="bar"><span>Eye - Crimson</span><span class="btns">–  ▢  ✕</span></div>
+    <div class="screen">
+      <canvas id="eye" width="556" height="370"></canvas>
+      <div class="scan"></div>
+    </div>
+  </div>
+
+  <!-- Terminal -->
+  <div class="term">
+    <div class="ttabs">
+      <span>Problems</span><span>Output</span><span>Debug Console</span><span>Ports</span><span class="on">Terminal</span><span>Outline</span>
+    </div>
+    <div class="tlog" id="log"></div>
+  </div>
+
+  <div class="status">
+    <span>main* ⟳  0 errors  0 warnings</span>
+    <span>Ln 138, Col 24 &nbsp; Spaces: 4 &nbsp; UTF-8 &nbsp; Python 3.12</span>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
